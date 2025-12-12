@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Music — ALOKKIMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--neon-blue:#00f0ff;--neon-purple:#b400ff;--bg-dark:#07071a}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Rajdhani,Arial,sans-serif;background:#000}
+    .hero{
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      background-image:url('https://img.freepik.com/free-vector/realistic-vector-background-music-notes-wave-background_134830-1438.jpg');
+      background-size:cover;background-position:center;
+      position:relative;color:#fff;text-align:center;padding:40px
+    }
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,10,0.45),rgba(5,5,10,0.6));}
+    .container{position:relative;z-index:2;max-width:1000px;width:100%}
+    .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+    .logo{font-family:Orbitron,Arial;font-weight:900;letter-spacing:2px;font-size:28px;background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;color:transparent}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    #music-toggle{background:rgba(0,0,0,0.45);color:var(--neon-blue);border:1px solid rgba(0,240,255,0.12);padding:10px 12px;border-radius:10px;cursor:pointer}
+    #music-toggle.active{color:var(--neon-purple);box-shadow:0 8px 40px rgba(180,0,255,0.14)}
+    .hint{color:var(--neon-blue);font-family:Orbitron;font-size:13px}
+    .hero-title{font-family:Orbitron;font-size:56px;margin:0 0 10px}
+    .lead{font-size:18px;color:rgba(255,255,255,0.9);margin-bottom:26px}
+      /* Action logos (heart, music, like) */
+      .action-logos{display:flex;gap:18px;justify-content:center;margin-top:22px}
+      .logo-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.45);border:1px solid rgba(0,240,255,0.06);cursor:pointer;color:var(--neon-blue);transition:transform .18s ease,box-shadow .18s ease}
+      .logo-btn:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,240,255,0.06)}
+      .logo-btn svg{width:22px;height:22px;display:block;filter:drop-shadow(0 0 8px rgba(0,240,255,0.08))}
+      .logo-btn .count{font-size:13px;color:rgba(255,255,255,0.85)}
+      .logo-btn.heart.active svg{animation:heartBeat 1s ease infinite}
+      @keyframes heartBeat{0%{transform:scale(1)}25%{transform:scale(1.18)}40%{transform:scale(0.95)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+      .logo-btn.music.active svg{animation:musicPulse 1.6s infinite}
+      @keyframes musicPulse{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+      .logo-btn.like.active svg{transform:scale(1.06);box-shadow:0 8px 30px rgba(180,0,255,0.12)}
+    .card{background:rgba(10,10,20,0.6);padding:18px;border-radius:12px;border:1px solid rgba(0,240,255,0.08);display:inline-flex;gap:14px;align-items:center}
+    .playlist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .track{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(0,240,255,0.08);overflow:hidden}
+    .track-thumb{width:100%;aspect-ratio:16/9;background:rgba(0,0,0,0.3);border-radius:6px;object-fit:cover;margin-bottom:4px}
+    .track-info{width:100%}
+    .track button{padding:8px 10px;border-radius:8px;border:1px solid rgba(0,240,255,0.12);background:rgba(0,240,255,0.05);color:#fff;cursor:pointer;align-self:stretch;text-align:center}
+    /* responsive */
+    @media (max-width:1024px){.playlist{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:720px){.hero-title{font-size:34px}.card{width:100%}.playlist{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="nav">
+        <div class="logo">ALOKKIMS</div>
+        <div class="nav-right">
+          <button id="music-toggle" aria-label="Play music" title="Play music">▶</button>
+          <div class="hint" id="music-hint">Click to play music</div>
+        </div>
+      </div>
+
+      <h1 class="hero-title">Music Showcase</h1>
+      <p class="lead">A small music landing page — click the play button to hear the track.</p>
+
+      <div class="card">
+        <div style="width:100%">
+          <strong>Now available:</strong>
+          <div class="playlist" id="playlist">
+            <div class="track" data-id="uyTszBj9Ndo">
+              <img src="https://i.ytimg.com/vi/uyTszBj9Ndo/hqdefault.jpg" alt="Made in Japan" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Made in Japan — Buck Owens (Shorts)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">YouTube Shorts</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="sElE_BfQ67s">
+              <img src="https://i.ytimg.com/vi/sElE_BfQ67s/hqdefault.jpg" alt="Apocalypse" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Apocalypse — Cigarettes After Sex</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="KhqNTjbQ71A">
+              <img src="https://i.ytimg.com/vi/KhqNTjbQ71A/hqdefault.jpg" alt="Last Christmas" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Wham! — Last Christmas (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="KhqNTjbQ71A">
+              <img src="https://i.ytimg.com/vi/KhqNTjbQ71A/hqdefault.jpg" alt="Last Christmas" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Wham! — Last Christmas (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics (alternate)</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="0lpMvg1wJ5Y">
+              <img src="https://i.ytimg.com/vi/0lpMvg1wJ5Y/hqdefault.jpg" alt="End Of Beginning" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Djo — End Of Beginning (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="VuHyMFBP_RM">
+              <img src="https://i.ytimg.com/vi/VuHyMFBP_RM/hqdefault.jpg" alt="Somewhere Only We Know" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Somewhere Only We Know — Alaskaaa</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Cover</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="VuHyMFBP_RM">
+              <img src="https://i.ytimg.com/vi/VuHyMFBP_RM/hqdefault.jpg" alt="Somewhere Only We Know" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Somewhere Only We Know — Alaskaaa</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Cover (alternate)</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="6ipqQlQrQH0">
+              <img src="https://i.ytimg.com/vi/6ipqQlQrQH0/hqdefault.jpg" alt="White Mustang" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Lana Del Rey — White Mustang (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="Ip6cw8gfHHI">
+              <img src="https://i.ytimg.com/vi/Ip6cw8gfHHI/hqdefault.jpg" alt="Here With Me" class="track-thumb">
+              <div class="track-info">
+                <div><strong>d4vd — Here With Me (Official)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Video</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="Qfm6nfz1QNQ">
+              <img src="https://i.ytimg.com/vi/Qfm6nfz1QNQ/hqdefault.jpg" alt="As It Was" class="track-thumb">
+              <div class="track-info">
+                <div><strong>Harry Styles — As It Was (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <button class="play-track" style="width:100%">Play</button>
+            </div>
+            <div class="track" data-id="QmA_4iaS6NI">
+              <div>🎵</div>
+              <div>
+                <div><strong>Cigarettes After Sex — Nothing's Gonna Hurt You Baby (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="L4sbDxR22z4">
+              <div>🎵</div>
+              <div>
+                <div><strong>K. — Cigarettes After Sex</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="3XqqkrJENB4">
+              <div>🎵</div>
+              <div>
+                <div><strong>Cry — Cigarettes After Sex</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="hMpQZdAh8RU">
+              <div>🎵</div>
+              <div>
+                <div><strong>Sweet — Cigarettes After Sex (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Lyrics</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="5soixb2U6xM">
+              <div>🎵</div>
+              <div>
+                <div><strong>Affection — Cigarettes After Sex</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="siO6dkqidc4">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Smiths — There Is A Light That Never Goes Out (Audio)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Audio</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="TjPhzgxe3L0">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Smiths — Heaven Knows I'm Miserable Now (Video)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Video</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="YC4bIuD_11k">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Smiths — Back to the Old House (Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Lyrics</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="hnpILIIo9ek">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Smiths — How Soon Is Now? (Video)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Video</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="t0co3CgoMMU">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Smiths — Please, Please, Please Let Me Get What I Want</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Official Lyrics</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+            <div class="track" data-id="sh8qQ4ng14g">
+              <div>🎵</div>
+              <div>
+                <div><strong>The Walters — I Love You So (Slowed + Lyrics)</strong></div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7)">Slowed Version</div>
+              </div>
+              <div style="margin-left:auto"><button class="play-track">Play</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <a class="cta" href="#">Explore more</a>
+      </div>
+      <div class="action-logos">
+        <button class="logo-btn heart" id="like-heart" title="Heart">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-7.2C-0.1 9.8 3.3 5 7.8 5 10 5 12 6.6 12 6.6S14 5 16.2 5c4.5 0 7.9 4.8 4.1 8.8C19 16.4 12 21 12 21z"></path></svg>
+          <span class="count" id="count-heart">0</span>
+        </button>
+        <button class="logo-btn music" id="logo-music" title="React">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10l6 3"></path></svg>
+          <span class="count" id="count-music">Play</span>
+        </button>
+        <button class="logo-btn like" id="thumb-like" title="Like">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 12h4v9H2zM22 11c0-1.1-.9-2-2-2h-6l1-5-5 0v9h9c1.1 0 2-.9 2-2z"></path></svg>
+          <span class="count" id="count-thumb">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- hidden YouTube player -->
+    <div id="yt-player" style="width:0;height:0;overflow:hidden;position:absolute"></div>
+  </section>
+
+  <script>
+    // Minimal YouTube player wiring (no autoplay)
+    const musicToggle = document.getElementById('music-toggle');
+    const musicHint = document.getElementById('music-hint');
+    const playlist = document.getElementById('playlist');
+    let ytPlayer=null; let ytReady=false; let currentTrackId=null;
+
+    function loadYouTubeAPI(){
+      const tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+    }
+    loadYouTubeAPI();
+
+    function onYouTubeIframeAPIReady(){
+      ytPlayer = new YT.Player('yt-player',{height:'0',width:'0',videoId:'uyTszBj9Ndo',playerVars:{autoplay:0,controls:0,modestbranding:1,playsinline:1},events:{onReady:()=>{ytReady=true;updateUI();},onStateChange:()=>updateUI()}});
+    }
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+    function updateUI(){
+      if(!ytReady){ musicToggle.textContent='▶'; if(musicHint) musicHint.style.display='inline-block'; return; }
+      const state = ytPlayer.getPlayerState();
+      if(state===1){ musicToggle.textContent='⏸'; musicToggle.classList.add('active'); if(musicHint) musicHint.style.display='none'; }
+      else { musicToggle.textContent='▶'; musicToggle.classList.remove('active'); if(musicHint) musicHint.style.display='inline-block'; }
+    }
+
+    musicToggle.addEventListener('click', ()=>{
+      if(!ytReady||!ytPlayer) return; const state=ytPlayer.getPlayerState(); if(state===1) ytPlayer.pauseVideo(); else ytPlayer.playVideo(); if(musicHint) musicHint.style.display='none';
+    });
+
+    // track buttons
+    document.querySelectorAll('.play-track').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const tr = e.target.closest('.track');
+        const vid = tr.getAttribute('data-id');
+        if(!ytReady||!ytPlayer){ currentTrackId=vid; if(musicHint) musicHint.style.display='inline-block'; return; }
+        if(currentTrackId !== vid){ currentTrackId = vid; ytPlayer.loadVideoById(vid); }
+        ytPlayer.playVideo(); if(musicHint) musicHint.style.display='none';
+      });
+    });
+
+    // Ensure every track has a thumbnail: replace emoji placeholders with YouTube thumbnails
+    function ensureThumbnails() {
+      document.querySelectorAll('.track').forEach(tr => {
+        if (tr.querySelector('img.track-thumb')) return;
+        const id = tr.getAttribute('data-id');
+        if (!id) return;
+        const thumb = document.createElement('img');
+        thumb.className = 'track-thumb';
+        thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        thumb.alt = tr.querySelector('strong') ? tr.querySelector('strong').textContent : 'Track thumbnail';
+        const info = tr.querySelector('.track-info');
+        if (info) tr.insertBefore(thumb, info);
+        else tr.insertBefore(thumb, tr.firstChild);
+        // remove emoji placeholder if present
+        const emoji = tr.querySelector('div');
+        if (emoji && emoji.textContent && emoji.textContent.includes('🎵')) emoji.remove();
+      });
+    }
+
+    // Run once now and also after DOMContentLoaded to be safe
+    ensureThumbnails();
+    document.addEventListener('DOMContentLoaded', ensureThumbnails);
+
+    // Action logos interactions
+    const heartBtn = document.getElementById('like-heart');
+    const heartCount = document.getElementById('count-heart');
+    const musicLogo = document.getElementById('logo-music');
+    const musicCount = document.getElementById('count-music');
+    const thumbBtn = document.getElementById('thumb-like');
+    const thumbCount = document.getElementById('count-thumb');
+
+    let hearts = 0, thumbs = 0;
+    if (heartBtn) heartBtn.addEventListener('click', () => {
+      hearts += 1; heartCount.textContent = hearts; heartBtn.classList.add('active');
+      setTimeout(() => heartBtn.classList.remove('active'), 900);
+    });
+
+    if (thumbBtn) thumbBtn.addEventListener('click', () => {
+      thumbs += 1; thumbCount.textContent = thumbs; thumbBtn.classList.add('active');
+      setTimeout(() => thumbBtn.classList.remove('active'), 700);
+    });
+
+    if (musicLogo) musicLogo.addEventListener('click', () => {
+      // toggle play/pause via main music toggle
+      if (!ytReady || !ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if (state === 1) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+      musicLogo.classList.toggle('active');
+      musicCount.textContent = (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1) ? 'Playing' : 'Play';
+    });
+  </script>
+</body>
+</html>
